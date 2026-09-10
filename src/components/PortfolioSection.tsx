@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
 import { TrendingUp, Zap, Award, Eye } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Card3DTilt } from './Card3DTilt';
@@ -301,6 +301,23 @@ interface PortfolioSectionProps {
 export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProject }) => {
   const { t } = useLanguage();
   const [filter, setFilter] = useState<'all' | 'web' | 'marketing' | 'invitations' | 'branding'>('all');
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Scroll-Driven 3D Perspective Rotation
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 20,
+    restDelta: 0.001,
+  });
+
+  const containerRotateX = useTransform(smoothProgress, [0, 0.5, 1], [18, 0, -14]);
+  const containerRotateY = useTransform(smoothProgress, [0, 0.5, 1], [12, 0, -10]);
+  const containerScale = useTransform(smoothProgress, [0, 0.5, 1], [0.92, 1.02, 0.95]);
 
   const translatedPortfolioData = rawPortfolioData.map((item) => getTranslatedPortfolioItem(item, t));
 
@@ -309,7 +326,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
     : translatedPortfolioData.filter((p) => p.category === filter);
 
   return (
-    <section id="portfolio" className="relative py-24 bg-[#070514] overflow-hidden">
+    <section ref={containerRef} id="portfolio" className="relative py-24 bg-[#070514] overflow-hidden perspective-1000">
       {/* Background Lighting */}
       <div className="absolute bottom-20 left-10 w-[500px] h-[500px] bg-[#2200EE]/10 rounded-full blur-[150px] pointer-events-none" />
 
@@ -357,11 +374,19 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
           ))}
         </div>
 
-        {/* Portfolio Showcase Grid */}
-        <div className="mt-8 sm:mt-14 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
+        {/* Portfolio Showcase Grid with 3D Scroll Perspective */}
+        <motion.div
+          style={{
+            rotateX: containerRotateX,
+            rotateY: containerRotateY,
+            scale: containerScale,
+            transformStyle: 'preserve-3d',
+          }}
+          className="mt-8 sm:mt-14 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8"
+        >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
-              <Card3DTilt key={project.id} className="h-full">
+              <Card3DTilt key={project.id} maxDegree={16} className="h-full">
                 <motion.div
                   layout
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -369,10 +394,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.4 }}
                   onClick={() => onSelectProject(project)}
-                  className="group relative rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/10 overflow-hidden hover:border-[#5533FF]/80 transition-all duration-300 shadow-xl hover:shadow-[0_15px_40px_-15px_rgba(34,0,238,0.5)] cursor-pointer flex flex-col justify-between h-full"
+                  style={{ transformStyle: 'preserve-3d' }}
+                  className="group relative rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/10 overflow-hidden hover:border-[#5533FF]/80 transition-all duration-300 shadow-xl hover:shadow-[0_20px_50px_-10px_rgba(34,0,238,0.5)] cursor-pointer flex flex-col justify-between h-full"
                 >
                 {/* Image Showcase Container */}
-                <div className="relative h-36 sm:h-60 w-full overflow-hidden bg-slate-950">
+                <div className="relative h-36 sm:h-60 w-full overflow-hidden bg-slate-950" style={{ transformStyle: 'preserve-3d' }}>
                   <img
                     src={project.image}
                     alt={project.title}
@@ -382,15 +408,18 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#070514] via-[#070514]/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity" />
 
-                  {/* Category Pill Overlay */}
-                  <div className="absolute top-2 left-2 sm:top-4 sm:left-4 z-10">
-                    <span className="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md border border-white/15 text-white">
+                  {/* Category Pill Overlay (Depth Layer: 30px) */}
+                  <div className="absolute top-2 left-2 sm:top-4 sm:left-4 z-10" style={{ transform: 'translateZ(30px)' }}>
+                    <span className="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider bg-black/75 backdrop-blur-md border border-white/20 text-white shadow-md">
                       {project.categoryLabel}
                     </span>
                   </div>
 
-                  {/* Metric Floating Badge */}
-                  <div className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 bg-[#2200EE] text-white px-2 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl shadow-lg border border-[#5533FF] flex items-center space-x-1 sm:space-x-2">
+                  {/* Metric Floating Badge (Depth Layer: 50px - Pops Out!) */}
+                  <div
+                    style={{ transform: 'translateZ(50px)' }}
+                    className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 bg-[#2200EE] text-white px-2 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl shadow-[0_0_25px_#2200EE] border border-[#5533FF] flex items-center space-x-1 sm:space-x-2 z-20"
+                  >
                     <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4 text-emerald-300 shrink-0" />
                     <div>
                       <div className="text-xs sm:text-sm font-extrabold font-heading leading-none">
@@ -403,22 +432,31 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
                   </div>
                 </div>
 
-                {/* Card Content Body */}
-                <div className="p-3 sm:p-6 flex-1 flex flex-col justify-between">
+                {/* Card Content Body (Depth Layers: 15px - 35px) */}
+                <div className="p-3 sm:p-6 flex-1 flex flex-col justify-between" style={{ transformStyle: 'preserve-3d' }}>
                   <div>
-                    <div className="text-[10px] sm:text-xs font-semibold text-gray-400">
+                    <div className="text-[10px] sm:text-xs font-semibold text-gray-400" style={{ transform: 'translateZ(15px)' }}>
                       {project.client}
                     </div>
-                    <h3 className="mt-1 text-xs sm:text-xl font-bold text-white group-hover:text-[#5533FF] transition-colors leading-snug line-clamp-2">
+                    <h3
+                      style={{ transform: 'translateZ(25px)' }}
+                      className="mt-1 text-xs sm:text-xl font-bold text-white group-hover:text-[#5533FF] transition-colors leading-snug line-clamp-2"
+                    >
                       {project.title}
                     </h3>
-                    <p className="mt-1 sm:mt-2 text-[10px] sm:text-xs text-gray-300 line-clamp-2 leading-tight sm:leading-relaxed">
+                    <p
+                      style={{ transform: 'translateZ(18px)' }}
+                      className="mt-1 sm:mt-2 text-[10px] sm:text-xs text-gray-300 line-clamp-2 leading-tight sm:leading-relaxed"
+                    >
                       {project.summary}
                     </p>
                   </div>
 
-                  {/* Footer Action */}
-                  <div className="mt-3 sm:mt-6 pt-2 sm:pt-4 border-t border-white/10 flex items-center justify-between">
+                  {/* Footer Action (Depth Layer: 35px) */}
+                  <div
+                    style={{ transform: 'translateZ(35px)' }}
+                    className="mt-3 sm:mt-6 pt-2 sm:pt-4 border-t border-white/10 flex items-center justify-between"
+                  >
                     <span className="text-[9px] sm:text-xs font-bold text-gray-300 group-hover:text-white flex items-center space-x-1">
                       <span className="hidden sm:inline">{t('View Case Study Breakdown', 'Fallstudie Ansehen')}</span>
                       <span className="sm:hidden">{t('Case Study', 'Fallstudie')}</span>
@@ -431,7 +469,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
             </Card3DTilt>
           ))}
           </AnimatePresence>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

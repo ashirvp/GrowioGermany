@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { Layout, Megaphone, PartyPopper, Rocket, Zap, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Card3DTilt } from './Card3DTilt';
@@ -23,6 +23,23 @@ interface ServicesSectionProps {
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectService }) => {
   const { t } = useLanguage();
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Scroll-Driven 3D Perspective Rotation
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 20,
+    restDelta: 0.001,
+  });
+
+  const containerRotateX = useTransform(smoothProgress, [0, 0.5, 1], [16, 0, -12]);
+  const containerRotateY = useTransform(smoothProgress, [0, 0.5, 1], [-10, 0, 8]);
+  const containerScale = useTransform(smoothProgress, [0, 0.5, 1], [0.94, 1.02, 0.96]);
 
   const servicesData: ServiceItem[] = [
     {
@@ -97,7 +114,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   ];
 
   return (
-    <section id="services" className="relative py-24 bg-[#070514] overflow-hidden">
+    <section ref={containerRef} id="services" className="relative py-24 bg-[#070514] overflow-hidden perspective-1000">
       {/* Subtle Background Lighting */}
       <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#2200EE]/10 rounded-full blur-[130px] pointer-events-none" />
       <div className="absolute bottom-10 right-0 w-96 h-96 bg-[#7C3AED]/10 rounded-full blur-[130px] pointer-events-none" />
@@ -121,16 +138,25 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           </p>
         </div>
 
-        {/* Services 2x2 Grid with 3D Tilt Wrapper */}
-        <div className="mt-10 sm:mt-16 grid grid-cols-2 gap-3 sm:gap-8">
+        {/* Services 2x2 Grid with Scroll 3D Perspective Container */}
+        <motion.div
+          style={{
+            rotateX: containerRotateX,
+            rotateY: containerRotateY,
+            scale: containerScale,
+            transformStyle: 'preserve-3d',
+          }}
+          className="mt-10 sm:mt-16 grid grid-cols-2 gap-3 sm:gap-8"
+        >
           {servicesData.map((service, index) => (
-            <Card3DTilt key={service.id} className="h-full">
+            <Card3DTilt key={service.id} maxDegree={15} className="h-full">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.12 }}
-                className="relative group rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/10 hover:border-[#5533FF]/80 p-4 sm:p-8 transition-all duration-300 shadow-xl hover:shadow-[0_15px_40px_-15px_rgba(85,51,255,0.4)] overflow-hidden cursor-pointer flex flex-col justify-between h-full"
+                style={{ transformStyle: 'preserve-3d' }}
+                className="relative group rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/10 hover:border-[#5533FF]/80 p-4 sm:p-8 transition-all duration-300 shadow-xl hover:shadow-[0_20px_50px_-10px_rgba(85,51,255,0.45)] overflow-hidden cursor-pointer flex flex-col justify-between h-full"
                 onClick={() => onSelectService(service)}
               >
               {/* Background Highlight Gradient Sweep */}
@@ -141,14 +167,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               {/* Shimmer line across top border on hover */}
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#5533FF] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-              <div className="relative z-10 flex flex-col h-full justify-between">
+              <div className="relative z-10 flex flex-col h-full justify-between" style={{ transformStyle: 'preserve-3d' }}>
                 <div>
-                  {/* Category Pill + Icon + Popular Badge */}
+                  {/* Category Pill + Icon + Popular Badge (Depth Layer: 30px & 45px) */}
                   <div className="flex items-center justify-between gap-1 mb-3 sm:mb-6">
-                    <div className="flex items-center space-x-1.5 sm:space-x-3 min-w-0">
+                    <div className="flex items-center space-x-1.5 sm:space-x-3 min-w-0" style={{ transform: 'translateZ(30px)' }}>
                       <motion.div
-                        whileHover={{ rotate: 10, scale: 1.15 }}
-                        className="p-1.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/[0.05] border border-white/10 group-hover:bg-[#2200EE]/20 group-hover:border-[#5533FF]/40 transition-all shrink-0 [&>svg]:w-3.5 [&>svg]:h-3.5 sm:[&>svg]:w-7 sm:[&>svg]:h-7"
+                        whileHover={{ rotate: 12, scale: 1.2 }}
+                        className="p-1.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/[0.05] border border-white/10 group-hover:bg-[#2200EE]/20 group-hover:border-[#5533FF]/40 transition-all shrink-0 [&>svg]:w-3.5 [&>svg]:h-3.5 sm:[&>svg]:w-7 sm:[&>svg]:h-7 shadow-lg"
                       >
                         {service.icon}
                       </motion.div>
@@ -161,7 +187,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                       <motion.span
                         animate={{ scale: [1, 1.08, 1] }}
                         transition={{ duration: 2, repeat: Infinity }}
-                        className="inline-flex items-center space-x-1 px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#2200EE] text-white text-[8px] sm:text-xs font-bold shadow-[0_0_15px_#2200EE] shrink-0"
+                        style={{ transform: 'translateZ(45px)' }}
+                        className="inline-flex items-center space-x-1 px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#2200EE] text-white text-[8px] sm:text-xs font-bold shadow-[0_0_20px_#2200EE] shrink-0"
                       >
                         <Sparkles className="w-2 h-2 sm:w-3.5 sm:h-3.5 text-yellow-300 animate-spin" style={{ animationDuration: '6s' }} />
                         <span>HOT</span>
@@ -169,23 +196,32 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                     )}
                   </div>
 
-                  {/* Title & Tagline */}
-                  <h3 className="text-sm sm:text-2xl font-bold text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-indigo-200 transition-all leading-tight">
+                  {/* Title & Tagline (Depth Layer: 25px) */}
+                  <h3
+                    style={{ transform: 'translateZ(25px)' }}
+                    className="text-sm sm:text-2xl font-bold text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-indigo-200 transition-all leading-tight"
+                  >
                     {service.title}
                   </h3>
-                  <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-[#5533FF] font-medium leading-snug">
+                  <p
+                    style={{ transform: 'translateZ(18px)' }}
+                    className="mt-1 sm:mt-2 text-xs sm:text-sm text-[#5533FF] font-medium leading-snug"
+                  >
                     {service.tagline}
                   </p>
-                  <p className="mt-2 sm:mt-3 text-[11px] sm:text-sm text-gray-300 leading-snug sm:leading-relaxed hidden xs:block sm:block">
+                  <p
+                    style={{ transform: 'translateZ(15px)' }}
+                    className="mt-2 sm:mt-3 text-[11px] sm:text-sm text-gray-300 leading-snug sm:leading-relaxed hidden xs:block sm:block"
+                  >
                     {service.description}
                   </p>
 
-                  {/* Feature Bullets */}
-                  <ul className="mt-3 sm:mt-6 space-y-1.5 sm:space-y-2.5">
+                  {/* Feature Bullets (Depth Layer: 15px) */}
+                  <ul className="mt-3 sm:mt-6 space-y-1.5 sm:space-y-2.5" style={{ transform: 'translateZ(15px)' }}>
                     {service.features.map((feat, fIdx) => (
                       <motion.li
                         key={fIdx}
-                        whileHover={{ x: 3 }}
+                        whileHover={{ x: 4 }}
                         className="flex items-start sm:items-center text-[10px] sm:text-xs text-gray-300 space-x-1.5 transition-transform"
                       >
                         <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-[#5533FF] group-hover:text-indigo-400 shrink-0 mt-0.5 sm:mt-0 transition-colors" />
@@ -195,13 +231,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   </ul>
                 </div>
 
-                {/* Footer Action Link */}
-                <div className="mt-4 sm:mt-8 pt-3 sm:pt-6 border-t border-white/10 flex items-center justify-between">
+                {/* Footer Action Link (Depth Layer: 35px) */}
+                <div
+                  style={{ transform: 'translateZ(35px)' }}
+                  className="mt-4 sm:mt-8 pt-3 sm:pt-6 border-t border-white/10 flex items-center justify-between"
+                >
                   <span className="text-[10px] sm:text-xs font-bold text-gray-400 group-hover:text-white transition-colors flex items-center space-x-1">
                     <span>Specs & Insights</span>
                     <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-yellow-400 fill-yellow-400 group-hover:scale-125 transition-transform" />
                   </span>
-                  <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white/5 border border-white/10 group-hover:bg-[#2200EE] group-hover:border-[#2200EE] flex items-center justify-center transition-all shadow-[0_0_10px_transparent] group-hover:shadow-[0_0_15px_#2200EE]">
+                  <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white/5 border border-white/10 group-hover:bg-[#2200EE] group-hover:border-[#2200EE] flex items-center justify-center transition-all shadow-[0_0_10px_transparent] group-hover:shadow-[0_0_20px_#2200EE]">
                     <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 text-gray-300 group-hover:text-white group-hover:translate-x-1 transition-all" />
                   </div>
                 </div>
@@ -209,7 +248,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             </motion.div>
           </Card3DTilt>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
