@@ -16,41 +16,42 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-2xl bg-[#0D0A26] border border-[#2200EE]/50 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden my-8"
+          className="relative w-full max-w-2xl bg-[#0D0A26] border border-[#2200EE]/50 rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-2xl overflow-hidden my-4 sm:my-8 max-h-[90vh] overflow-y-auto"
         >
-          {/* Close Button */}
+          {/* High-Visibility Mobile-Safe Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 p-2 rounded-full bg-white/10 text-gray-300 hover:text-white hover:bg-white/20 transition-all z-20"
+            className="absolute top-3 right-3 sm:top-5 sm:right-5 p-2 sm:p-2.5 rounded-full bg-black/80 hover:bg-black text-white border border-white/25 backdrop-blur-xl transition-all z-40 shadow-2xl cursor-pointer active:scale-95"
+            aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
 
           {/* Banner Header */}
-          <div className="relative h-52 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 overflow-hidden">
+          <div className="relative h-44 sm:h-56 -mx-4 -mt-4 sm:-mx-8 sm:-mt-8 mb-6 overflow-hidden">
             <img
               src={project.image}
               alt={project.title}
               className="w-full h-full object-cover opacity-80"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0D0A26] via-[#0D0A26]/50 to-transparent" />
-            <div className="absolute bottom-4 left-6 right-6 flex items-end justify-between">
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-6 sm:right-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-2 pr-12 sm:pr-0">
               <div>
-                <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/70 border border-white/15 text-white">
+                <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-black/70 border border-white/15 text-white">
                   {project.categoryLabel}
                 </span>
-                <h3 className="text-2xl font-extrabold text-white mt-2 leading-tight">
+                <h3 className="text-lg sm:text-2xl font-extrabold text-white mt-1 sm:mt-2 leading-tight">
                   {project.title}
                 </h3>
               </div>
-              <div className="bg-[#2200EE] text-white px-3 py-1.5 rounded-xl shadow-lg border border-[#5533FF] shrink-0">
-                <div className="text-lg font-bold">{project.metric}</div>
-                <div className="text-[9px] uppercase font-semibold text-indigo-200">{project.metricLabel}</div>
+              <div className="bg-[#2200EE] text-white px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl shadow-lg border border-[#5533FF] shrink-0">
+                <div className="text-sm sm:text-lg font-bold">{project.metric}</div>
+                <div className="text-[8px] sm:text-[9px] uppercase font-semibold text-indigo-200">{project.metricLabel}</div>
               </div>
             </div>
           </div>

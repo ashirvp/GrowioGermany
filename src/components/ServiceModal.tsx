@@ -23,10 +23,11 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({ service, onClose, on
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           className="relative w-full max-w-xl bg-[#0D0A26] border border-[#2200EE]/50 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden my-8"
         >
-          {/* Close Button */}
+          {/* High-Visibility Mobile-Safe Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 p-2 rounded-full bg-white/10 text-gray-300 hover:text-white hover:bg-white/20 transition-all z-20"
+            className="absolute top-3 right-3 sm:top-5 sm:right-5 p-2 sm:p-2.5 rounded-full bg-black/80 hover:bg-black text-white border border-white/25 backdrop-blur-xl transition-all z-40 shadow-2xl cursor-pointer active:scale-95"
+            aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>

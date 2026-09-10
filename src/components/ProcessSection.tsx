@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Compass, Palette, Cpu, Rocket, Zap, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { Card3DTilt } from './Card3DTilt';
 
 export const ProcessSection: React.FC = () => {
   const { t } = useLanguage();
@@ -58,7 +59,7 @@ export const ProcessSection: React.FC = () => {
   ];
 
   return (
-    <section id="process" className="relative py-24 bg-[#09071A] border-t border-white/10 overflow-hidden">
+    <section id="process" className="relative py-24 bg-[#09071A] border-t border-[#2200EE]/20 overflow-hidden">
       {/* Background Motion Glow */}
       <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-[#2200EE]/10 rounded-full blur-[150px] pointer-events-none" />
 
@@ -81,29 +82,35 @@ export const ProcessSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Process Step Grid (2 cards per row on mobile & desktop) */}
-        <div className="mt-10 sm:mt-20 grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8">
+        {/* Process Step Grid */}
+        <div className="mt-10 sm:mt-20 grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8 relative">
           {steps.map((step, index) => (
-            <motion.div
-              key={step.number}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
-              className="relative group rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/10 hover:border-[#2200EE]/50 p-4 sm:p-8 backdrop-blur-xl transition-all duration-300 shadow-xl flex flex-col justify-between"
-            >
-              <div>
+            <Card3DTilt key={step.number} className="h-full">
+              <motion.div
+                initial={{ opacity: 0, y: 40, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ margin: '-40px', once: true }}
+                transition={{ duration: 0.6, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                className="relative group rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/10 hover:border-[#5533FF]/80 p-4 sm:p-8 backdrop-blur-xl transition-all duration-300 shadow-xl hover:shadow-[0_15px_40px_-15px_rgba(85,51,255,0.4)] flex flex-col justify-between overflow-hidden h-full"
+              >
+              {/* Background gradient sweep */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#2200EE]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+              <div className="relative z-10">
                 {/* Top Step Badge + Icon */}
                 <div className="flex items-center justify-between mb-3 sm:mb-4">
-                  <span className="text-2xl sm:text-4xl font-extrabold font-heading text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
+                  <span className="text-2xl sm:text-4xl font-extrabold font-heading text-transparent bg-clip-text bg-gradient-to-r from-white via-indigo-200 to-[#5533FF] group-hover:glow-text-primary transition-all">
                     {step.number}
                   </span>
-                  <div className="p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-white/[0.05] border border-white/10 group-hover:scale-110 transition-transform shrink-0 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-6 sm:[&>svg]:h-6">
+                  <motion.div
+                    whileHover={{ rotate: 15, scale: 1.15 }}
+                    className="p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-white/[0.05] border border-white/10 group-hover:bg-[#2200EE]/20 group-hover:border-[#5533FF]/40 transition-all shrink-0 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-6 sm:[&>svg]:h-6"
+                  >
                     {step.icon}
-                  </div>
+                  </motion.div>
                 </div>
 
-                <h3 className="text-sm sm:text-2xl font-bold text-white group-hover:text-[#5533FF] transition-colors leading-snug">
+                <h3 className="text-sm sm:text-2xl font-bold text-white group-hover:text-indigo-200 transition-colors leading-snug">
                   {step.title}
                 </h3>
                 <p className="mt-1 text-[10px] sm:text-xs font-semibold text-[#5533FF] leading-tight">
@@ -115,23 +122,25 @@ export const ProcessSection: React.FC = () => {
               </div>
 
               {/* Deliverables Pills */}
-              <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-white/10 space-y-1.5 sm:space-y-2">
+              <div className="relative z-10 mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-white/10 space-y-1.5 sm:space-y-2">
                 <div className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">
                   {t('Deliverables:', 'Leistungen:')}
                 </div>
                 <div className="flex flex-wrap gap-1 sm:gap-2">
                   {step.deliverables.map((del, dIdx) => (
-                    <span
+                    <motion.span
                       key={dIdx}
-                      className="inline-flex items-center space-x-1 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/[0.05] border border-white/10 text-[9px] sm:text-xs font-medium text-gray-300"
+                      whileHover={{ scale: 1.05, x: 2 }}
+                      className="inline-flex items-center space-x-1 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/[0.05] border border-white/10 text-[9px] sm:text-xs font-medium text-gray-300 group-hover:border-[#5533FF]/30 transition-colors"
                     >
                       <CheckCircle2 className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#5533FF] shrink-0" />
                       <span className="line-clamp-1">{del}</span>
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
               </div>
             </motion.div>
+          </Card3DTilt>
           ))}
         </div>
       </div>

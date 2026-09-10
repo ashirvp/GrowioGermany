@@ -32,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'py-2.5 bg-[#070514]/90 backdrop-blur-xl border-b border-white/10 shadow-2xl' : 'py-4 bg-transparent'
+          scrolled ? 'py-2.5 bg-[#070514]/95 backdrop-blur-xl border-b border-[#2200EE]/20 shadow-2xl' : 'py-4 bg-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -119,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="fixed top-[65px] left-0 right-0 z-40 bg-[#070514]/95 backdrop-blur-2xl border-b border-white/10 lg:hidden overflow-hidden shadow-2xl"
+            className="fixed top-[65px] left-0 right-0 z-40 bg-[#070514]/95 backdrop-blur-2xl border-b border-[#2200EE]/20 lg:hidden overflow-hidden shadow-2xl"
           >
             <div className="px-6 pt-4 pb-8 space-y-4">
               <nav className="flex flex-col space-y-3">

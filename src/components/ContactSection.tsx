@@ -28,7 +28,7 @@ interface ContactSectionProps {
 export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking }) => {
   const { t } = useLanguage();
   const [selectedService, setSelectedService] = useState('Website Design & Web App Build');
-  const [selectedBudget, setSelectedBudget] = useState('$1,000 – $3,000');
+  const [selectedBudget, setSelectedBudget] = useState('€1.000 – €3.000');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -60,7 +60,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
   };
 
   return (
-    <footer id="contact" className="relative pt-24 pb-12 bg-[#05030D] border-t border-white/10 overflow-hidden">
+    <footer id="contact" className="relative pt-24 pb-12 bg-[#05030D] border-t border-[#2200EE]/20 overflow-hidden">
       {/* Background Lighting Blobs */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#2200EE]/15 rounded-full blur-[180px] pointer-events-none" />
 
@@ -203,7 +203,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
                     {t('2. Estimated Project Budget:', '2. Geschätztes Projektbudget:')}
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {['< $1,000', '$1,000 – $3,000', '$3,000 – $7,500', '$7,500+'].map((bgt) => (
+                    {['< €1.000', '€1.000 – €3.000', '€3.000 – €7.500', '€7.500+'].map((bgt) => (
                       <button
                         key={bgt}
                         type="button"

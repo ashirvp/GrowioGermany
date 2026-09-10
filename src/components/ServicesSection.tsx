@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Layout, Megaphone, PartyPopper, Rocket, Zap, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { Card3DTilt } from './Card3DTilt';
 
 export interface ServiceItem {
   id: string;
@@ -120,47 +121,56 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           </p>
         </div>
 
-        {/* Services 2x2 Grid (2 cards per row on mobile & desktop) */}
+        {/* Services 2x2 Grid with 3D Tilt Wrapper */}
         <div className="mt-10 sm:mt-16 grid grid-cols-2 gap-3 sm:gap-8">
           {servicesData.map((service, index) => (
-            <motion.div
-              key={service.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
-              whileHover={{ y: -6, scale: 1.01 }}
-              className="relative group rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white/[0.07] to-white/[0.02] border border-white/10 hover:border-[#2200EE]/60 p-4 sm:p-8 transition-all duration-300 shadow-xl overflow-hidden cursor-pointer flex flex-col justify-between"
-              onClick={() => onSelectService(service)}
-            >
-              {/* Background Highlight Gradient */}
+            <Card3DTilt key={service.id} className="h-full">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.12 }}
+                className="relative group rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/10 hover:border-[#5533FF]/80 p-4 sm:p-8 transition-all duration-300 shadow-xl hover:shadow-[0_15px_40px_-15px_rgba(85,51,255,0.4)] overflow-hidden cursor-pointer flex flex-col justify-between h-full"
+                onClick={() => onSelectService(service)}
+              >
+              {/* Background Highlight Gradient Sweep */}
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
               />
+
+              {/* Shimmer line across top border on hover */}
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#5533FF] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               <div className="relative z-10 flex flex-col h-full justify-between">
                 <div>
                   {/* Category Pill + Icon + Popular Badge */}
                   <div className="flex items-center justify-between gap-1 mb-3 sm:mb-6">
                     <div className="flex items-center space-x-1.5 sm:space-x-3 min-w-0">
-                      <div className="p-1.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/[0.05] border border-white/10 group-hover:scale-110 transition-transform shrink-0 [&>svg]:w-3.5 [&>svg]:h-3.5 sm:[&>svg]:w-7 sm:[&>svg]:h-7">
+                      <motion.div
+                        whileHover={{ rotate: 10, scale: 1.15 }}
+                        className="p-1.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/[0.05] border border-white/10 group-hover:bg-[#2200EE]/20 group-hover:border-[#5533FF]/40 transition-all shrink-0 [&>svg]:w-3.5 [&>svg]:h-3.5 sm:[&>svg]:w-7 sm:[&>svg]:h-7"
+                      >
                         {service.icon}
-                      </div>
-                      <span className="text-[8px] sm:text-xs uppercase font-bold tracking-wider text-gray-400 truncate">
+                      </motion.div>
+                      <span className="text-[8px] sm:text-xs uppercase font-bold tracking-wider text-gray-400 group-hover:text-gray-200 transition-colors truncate">
                         {service.category}
                       </span>
                     </div>
 
                     {service.popular && (
-                      <span className="inline-flex items-center space-x-1 px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#2200EE] text-white text-[8px] sm:text-xs font-bold shadow-[0_0_15px_#2200EE] shrink-0">
-                        <Sparkles className="w-2 h-2 sm:w-3.5 sm:h-3.5 text-yellow-300" />
+                      <motion.span
+                        animate={{ scale: [1, 1.08, 1] }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                        className="inline-flex items-center space-x-1 px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#2200EE] text-white text-[8px] sm:text-xs font-bold shadow-[0_0_15px_#2200EE] shrink-0"
+                      >
+                        <Sparkles className="w-2 h-2 sm:w-3.5 sm:h-3.5 text-yellow-300 animate-spin" style={{ animationDuration: '6s' }} />
                         <span>HOT</span>
-                      </span>
+                      </motion.span>
                     )}
                   </div>
 
                   {/* Title & Tagline */}
-                  <h3 className="text-sm sm:text-2xl font-bold text-white group-hover:text-white transition-colors leading-tight">
+                  <h3 className="text-sm sm:text-2xl font-bold text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-indigo-200 transition-all leading-tight">
                     {service.title}
                   </h3>
                   <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-[#5533FF] font-medium leading-snug">
@@ -173,10 +183,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   {/* Feature Bullets */}
                   <ul className="mt-3 sm:mt-6 space-y-1.5 sm:space-y-2.5">
                     {service.features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-start sm:items-center text-[10px] sm:text-xs text-gray-300 space-x-1.5">
-                        <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-[#5533FF] shrink-0 mt-0.5 sm:mt-0" />
+                      <motion.li
+                        key={fIdx}
+                        whileHover={{ x: 3 }}
+                        className="flex items-start sm:items-center text-[10px] sm:text-xs text-gray-300 space-x-1.5 transition-transform"
+                      >
+                        <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-[#5533FF] group-hover:text-indigo-400 shrink-0 mt-0.5 sm:mt-0 transition-colors" />
                         <span className="line-clamp-2 sm:line-clamp-none">{feat}</span>
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
                 </div>
@@ -184,15 +198,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 {/* Footer Action Link */}
                 <div className="mt-4 sm:mt-8 pt-3 sm:pt-6 border-t border-white/10 flex items-center justify-between">
                   <span className="text-[10px] sm:text-xs font-bold text-gray-400 group-hover:text-white transition-colors flex items-center space-x-1">
-                    <span>Specs</span>
-                    <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-yellow-400" />
+                    <span>Specs & Insights</span>
+                    <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-yellow-400 fill-yellow-400 group-hover:scale-125 transition-transform" />
                   </span>
-                  <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white/5 border border-white/10 group-hover:bg-[#2200EE] group-hover:border-[#2200EE] flex items-center justify-center transition-all">
-                    <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 text-gray-300 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+                  <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white/5 border border-white/10 group-hover:bg-[#2200EE] group-hover:border-[#2200EE] flex items-center justify-center transition-all shadow-[0_0_10px_transparent] group-hover:shadow-[0_0_15px_#2200EE]">
+                    <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 text-gray-300 group-hover:text-white group-hover:translate-x-1 transition-all" />
                   </div>
                 </div>
               </div>
             </motion.div>
+          </Card3DTilt>
           ))}
         </div>
       </div>

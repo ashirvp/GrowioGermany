@@ -30,9 +30,14 @@
   50% { transform: translateY(-12px) rotate(2deg); }
 }
 
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
 @keyframes pulseGlow {
   0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.08); }
+  50% { opacity: 0.85; transform: scale(1.12); }
 }
 
 @keyframes boltFlash {
@@ -45,8 +50,22 @@
   100% { transform: translateX(-50%); }
 }
 
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes eqBar {
+  0%, 100% { height: 4px; }
+  50% { height: 20px; }
+}
+
 .animate-float {
   animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
 }
 
 .animate-pulse-glow {
@@ -63,6 +82,12 @@
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
 }
 
 /* Glassmorphism */

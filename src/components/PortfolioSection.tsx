@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TrendingUp, Zap, Award, Eye } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { Card3DTilt } from './Card3DTilt';
 
 export interface PortfolioItem {
   id: string;
@@ -70,7 +71,7 @@ export const portfolioData: PortfolioItem[] = [
     client: 'HyperFit Apparel & Tech',
     category: 'marketing',
     categoryLabel: 'Digital Marketing & SEO',
-    metric: '$4.2M',
+    metric: '€4.2M',
     metricLabel: 'Ad Revenue Driven (7.8x ROAS)',
     image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=70',
     summary: 'Omnichannel Meta & TikTok paid acquisition engine paired with influencer growth loops.',
@@ -79,7 +80,7 @@ export const portfolioData: PortfolioItem[] = [
       solution: 'Deployed high-velocity video ad creative testing and hyper-targeted custom audience funnels.',
       results: [
         '7.8x average return on ad spend across Meta & TikTok',
-        '$4.2M gross revenue generated in Q4',
+        '€4.2M gross revenue generated in Q4',
         'Organic brand search volume increased by 210%',
       ],
       techStack: ['Meta Ads Manager', 'TikTok Ads API', 'Klaviyo', 'Shopify Plus', 'Google Analytics 4'],
@@ -172,35 +173,36 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
             { id: 'invitations', label: t('Digital Event Invites', 'Digitale Einladungen') },
             { id: 'branding', label: t('Branding & Strategy', 'Branding & Strategie') },
           ].map((cat) => (
-            <button
+            <motion.button
               key={cat.id}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => setFilter(cat.id as any)}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 ${
+              className={`relative px-4 py-2 rounded-full text-xs font-bold transition-all ${
                 filter === cat.id
-                  ? 'bg-[#2200EE] text-white shadow-[0_0_15px_#2200EE] border border-[#5533FF]'
+                  ? 'bg-[#2200EE] text-white shadow-[0_0_18px_#2200EE] border border-[#5533FF]'
                   : 'bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:bg-white/10'
               }`}
             >
               {cat.label}
-            </button>
+            </motion.button>
           ))}
         </div>
 
-        {/* Portfolio Showcase Grid (2 cards per row on mobile, 2 on tablet, 3 on desktop) */}
+        {/* Portfolio Showcase Grid */}
         <div className="mt-8 sm:mt-14 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-                whileHover={{ y: -8 }}
-                onClick={() => onSelectProject(project)}
-                className="group relative rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/10 overflow-hidden hover:border-[#2200EE]/60 transition-all duration-300 shadow-xl cursor-pointer flex flex-col justify-between"
-              >
+              <Card3DTilt key={project.id} className="h-full">
+                <motion.div
+                  layout
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.4 }}
+                  onClick={() => onSelectProject(project)}
+                  className="group relative rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/10 overflow-hidden hover:border-[#5533FF]/80 transition-all duration-300 shadow-xl hover:shadow-[0_15px_40px_-15px_rgba(34,0,238,0.5)] cursor-pointer flex flex-col justify-between h-full"
+                >
                 {/* Image Showcase Container */}
                 <div className="relative h-36 sm:h-60 w-full overflow-hidden bg-slate-950">
                   <img
@@ -208,12 +210,12 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
                     alt={project.title}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 opacity-85 group-hover:opacity-100"
+                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 opacity-85 group-hover:opacity-100"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070514] via-[#070514]/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070514] via-[#070514]/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity" />
 
                   {/* Category Pill Overlay */}
-                  <div className="absolute top-2 left-2 sm:top-4 sm:left-4">
+                  <div className="absolute top-2 left-2 sm:top-4 sm:left-4 z-10">
                     <span className="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md border border-white/15 text-white">
                       {project.categoryLabel}
                     </span>
@@ -258,7 +260,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
                   </div>
                 </div>
               </motion.div>
-            ))}
+            </Card3DTilt>
+          ))}
           </AnimatePresence>
         </div>
       </div>

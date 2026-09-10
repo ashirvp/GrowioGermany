@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Star, ChevronLeft, ChevronRight, Quote, Sparkles, CheckCircle } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
+import { Star, ChevronLeft, ChevronRight, Quote, Award, CheckCircle } from 'lucide-react';
 import kareemAvatar from '../assets/kareem.jpg';
 import { useLanguage } from '../context/LanguageContext';
+import { Card3DTilt } from './Card3DTilt';
 
 export interface Testimonial {
   id: string;
@@ -19,6 +20,23 @@ export interface Testimonial {
 export const TestimonialsSection: React.FC = () => {
   const { t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Scroll-Driven 3D Animations
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 150,
+    damping: 20,
+    restDelta: 0.001,
+  });
+
+  const rotateX = useTransform(smoothProgress, [0, 0.5, 1], [25, 0, -20]);
+  const rotateY = useTransform(smoothProgress, [0, 0.5, 1], [-15, 0, 15]);
+  const scale = useTransform(smoothProgress, [0, 0.5, 1], [0.92, 1.03, 0.95]);
 
   const testimonialsData: Testimonial[] = [
     {
@@ -59,7 +77,7 @@ export const TestimonialsSection: React.FC = () => {
         'Working with Growio is like having an elite internal growth team. They scaled our ad campaigns on Meta and TikTok to a 7.8x ROAS while producing jaw-dropping video creative content.',
         'Die Zusammenarbeit mit Growio ist wie ein internes Elite-Marketingteam. Sie haben unsere Kampagnen auf Meta und TikTok auf einen 7,8x ROAS skaliert!'
       ),
-      highlightMetric: t('7.8x ROAS / $4.2M Revenue', '7,8x ROAS / $4,2M Umsatz'),
+      highlightMetric: t('7.8x ROAS / €4.2M Revenue', '7,8x ROAS / €4,2M Umsatz'),
       serviceUsed: t('Digital Marketing & Paid Ads', 'Digitales Marketing & Performance Ads'),
       rating: 5,
     },
@@ -97,7 +115,7 @@ export const TestimonialsSection: React.FC = () => {
   const current = testimonialsData[currentIndex];
 
   return (
-    <section id="testimonials" className="relative py-24 bg-[#070514] overflow-hidden">
+    <section ref={containerRef} id="testimonials" className="relative py-24 bg-[#070514] overflow-hidden perspective-1000">
       {/* Background Lighting */}
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#2200EE]/10 rounded-full blur-[160px] pointer-events-none" />
 
@@ -105,7 +123,7 @@ export const TestimonialsSection: React.FC = () => {
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-[#2200EE]/10 border border-[#2200EE]/30 text-xs font-bold uppercase tracking-wider text-[#5533FF] mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Award className="w-3.5 h-3.5" />
             <span>{t('Client Testimonials', 'Kundenstimmen')}</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
@@ -120,10 +138,19 @@ export const TestimonialsSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Testimonials Carousel Box */}
-        <div className="mt-8 sm:mt-16 max-w-4xl mx-auto">
-          <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/10 p-5 sm:p-12 backdrop-blur-xl shadow-2xl overflow-hidden">
-            <Quote className="absolute top-4 right-4 sm:top-6 sm:right-8 w-14 h-14 sm:w-24 sm:h-24 text-white/[0.03] pointer-events-none" />
+        {/* Scroll-Driven 3D Carousel Container */}
+        <motion.div
+          style={{
+            rotateX,
+            rotateY,
+            scale,
+            transformStyle: 'preserve-3d',
+          }}
+          className="mt-8 sm:mt-16 max-w-4xl mx-auto"
+        >
+          <Card3DTilt maxDegree={10}>
+            <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-[#2200EE]/40 p-5 sm:p-12 backdrop-blur-xl shadow-[0_20px_50px_-15px_rgba(34,0,238,0.4)] overflow-hidden">
+              <Quote className="absolute top-4 right-4 sm:top-6 sm:right-8 w-14 h-14 sm:w-24 sm:h-24 text-[#5533FF]/10 pointer-events-none" />
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -208,8 +235,9 @@ export const TestimonialsSection: React.FC = () => {
                 />
               ))}
             </div>
-          </div>
-        </div>
+            </div>
+          </Card3DTilt>
+        </motion.div>
       </div>
     </section>
   );

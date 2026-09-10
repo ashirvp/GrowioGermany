@@ -10,6 +10,8 @@ import type { PortfolioItem } from './components/PortfolioSection';
 import { ProcessSection } from './components/ProcessSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactSection } from './components/ContactSection';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
+import { FloatingQuickNav } from './components/FloatingQuickNav';
 
 // Modals lazy loaded silently in background when triggered
 const BookingModal = lazy(() => import('./components/BookingModal').then(m => ({ default: m.BookingModal })));
@@ -23,7 +25,10 @@ export function App() {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-[#070514] text-white selection:bg-[#2200EE] selection:text-white font-sans antialiased overflow-x-hidden">
+      <div className="min-h-screen bg-[#070514] text-white selection:bg-[#2200EE] selection:text-white font-sans antialiased overflow-x-hidden relative">
+        {/* Sticky Scroll Progress Bar at top */}
+        <ScrollProgressBar />
+
         {/* Navigation Bar */}
         <Navbar onOpenBooking={() => setIsBookingOpen(true)} />
 
@@ -37,6 +42,9 @@ export function App() {
           <TestimonialsSection />
           <ContactSection onOpenBooking={() => setIsBookingOpen(true)} />
         </main>
+
+        {/* Floating Scroll Action Bar */}
+        <FloatingQuickNav onOpenBooking={() => setIsBookingOpen(true)} />
 
         {/* Modals */}
         <Suspense fallback={null}>

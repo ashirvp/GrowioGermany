@@ -134,16 +134,18 @@ export const InvitationDemoSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Template Selector Buttons */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+         {/* Interactive Template Filter Tabs */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           {templates.map((tpl) => (
-            <button
+            <motion.button
               key={tpl.id}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.96 }}
               onClick={() => handleTemplateSelect(tpl)}
-              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-300 flex items-center space-x-2 ${
+              className={`relative px-5 py-2.5 rounded-full text-xs font-bold transition-all flex items-center space-x-2 ${
                 selectedTemplate.id === tpl.id
-                  ? 'bg-[#2200EE] text-white shadow-[0_0_20px_rgba(34,0,238,0.6)] border border-[#5533FF]'
-                  : 'bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:bg-white/10'
+                  ? 'bg-[#2200EE] text-white shadow-[0_0_20px_#2200EE]'
+                  : 'bg-white/[0.05] text-gray-300 hover:bg-white/10 hover:text-white border border-white/10'
               }`}
             >
               <span>{tpl.icon}</span>
@@ -151,20 +153,26 @@ export const InvitationDemoSection: React.FC = () => {
               <span className="px-2 py-0.5 text-[10px] rounded-full bg-white/10 text-gray-300">
                 {tpl.badge}
               </span>
-            </button>
+            </motion.button>
           ))}
         </div>
 
         {/* Main Grid: Control Sandbox + 3D Flip Card Demo */}
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Controls & Customizer Sandbox (5 Cols) */}
-          <div className="lg:col-span-5 space-y-6 bg-white/[0.03] border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-5 space-y-6 bg-white/[0.03] border border-white/10 rounded-3xl p-6 backdrop-blur-xl shadow-2xl"
+          >
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center space-x-2">
-                <Sparkles className="w-5 h-5 text-yellow-400" />
+                <Sparkles className="w-5 h-5 text-yellow-400 animate-spin" style={{ animationDuration: '8s' }} />
                 <h3 className="text-lg font-bold text-white">{t('Live Customizer Sandbox', 'Live Vorschau-Editor')}</h3>
               </div>
-              <span className="text-xs text-gray-400">{t('Try Editing Below 👇', 'Unten Bearbeiten 👇')}</span>
+              <span className="text-xs text-gray-400 font-medium">{t('Try Editing Below 👇', 'Unten Bearbeiten 👇')}</span>
             </div>
 
             {/* Title Input */}
@@ -176,7 +184,7 @@ export const InvitationDemoSection: React.FC = () => {
                 type="text"
                 value={customTitle}
                 onChange={(e) => setCustomTitle(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-[#2200EE]"
+                className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-[#5533FF] focus:ring-1 focus:ring-[#5533FF] transition-all"
               />
             </div>
 
@@ -189,21 +197,23 @@ export const InvitationDemoSection: React.FC = () => {
                 type="text"
                 value={customDate}
                 onChange={(e) => setCustomDate(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-[#2200EE]"
+                className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-[#5533FF] focus:ring-1 focus:ring-[#5533FF] transition-all"
               />
             </div>
 
             {/* Music Audio Toggle */}
             <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => setIsPlayingMusic(!isPlayingMusic)}
                   className={`p-2.5 rounded-full transition-all ${
-                    isPlayingMusic ? 'bg-[#2200EE] text-white shadow-[0_0_15px_#2200EE]' : 'bg-white/10 text-gray-400'
+                    isPlayingMusic ? 'bg-[#2200EE] text-white shadow-[0_0_20px_#2200EE]' : 'bg-white/10 text-gray-400'
                   }`}
                 >
                   {isPlayingMusic ? <Volume2 className="w-5 h-5 animate-pulse" /> : <VolumeX className="w-5 h-5" />}
-                </button>
+                </motion.button>
                 <div>
                   <div className="text-xs font-bold text-white flex items-center space-x-1.5">
                     <Music className="w-3.5 h-3.5 text-pink-400" />
@@ -216,25 +226,28 @@ export const InvitationDemoSection: React.FC = () => {
               </div>
               
               {isPlayingMusic && (
-                <div className="flex items-end space-x-1 h-5">
+                <div className="flex items-end space-x-1 h-6">
                   <span className="w-1 bg-pink-500 animate-bounce h-full rounded-full" style={{ animationDelay: '0.1s' }} />
-                  <span className="w-1 bg-[#2200EE] animate-bounce h-3/4 rounded-full" style={{ animationDelay: '0.3s' }} />
+                  <span className="w-1 bg-[#5533FF] animate-bounce h-3/4 rounded-full" style={{ animationDelay: '0.3s' }} />
                   <span className="w-1 bg-cyan-400 animate-bounce h-4/5 rounded-full" style={{ animationDelay: '0.2s' }} />
+                  <span className="w-1 bg-yellow-400 animate-bounce h-2/3 rounded-full" style={{ animationDelay: '0.4s' }} />
                 </div>
               )}
             </div>
 
             {/* Flip Card Action Trigger */}
             <div className="pt-2">
-              <button
+              <motion.button
+                whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(85,51,255,0.6)' }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setIsFlipped(!isFlipped)}
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#2200EE] to-[#5533FF] text-white font-bold text-sm shadow-lg hover:shadow-[0_0_25px_rgba(85,51,255,0.7)] transition-all flex items-center justify-center space-x-2"
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#2200EE] to-[#5533FF] text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center space-x-2"
               >
                 <RotateCw className={`w-4 h-4 transition-transform duration-500 ${isFlipped ? 'rotate-180' : ''}`} />
                 <span>{isFlipped ? t('Flip Card to Front Artwork ⚡', 'Karte zur Vorderseite drehen ⚡') : t('Flip Card to RSVP Form Demo ⚡', 'Karte zur RSVP-Zusage drehen ⚡')}</span>
-              </button>
+              </motion.button>
             </div>
-          </div>
+          </motion.div>
 
           {/* 3D Flip Card Viewport (7 Cols) */}
           <div className="lg:col-span-7 flex flex-col items-center justify-center">
