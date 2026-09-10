@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, Zap } from 'lucide-react';
 import type { PortfolioItem } from './PortfolioSection';
+import { rawPortfolioData, getTranslatedPortfolioItem } from './PortfolioSection';
 import { useLanguage } from '../context/LanguageContext';
 
 interface CaseStudyModalProps {
@@ -13,6 +14,9 @@ interface CaseStudyModalProps {
 export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose, onOpenBooking }) => {
   const { t } = useLanguage();
   if (!project) return null;
+
+  const rawMatch = rawPortfolioData.find((r) => r.id === project.id);
+  const activeProject = rawMatch ? getTranslatedPortfolioItem(rawMatch, t) : project;
 
   return (
     <AnimatePresence>
@@ -35,23 +39,23 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           {/* Banner Header */}
           <div className="relative h-44 sm:h-56 -mx-4 -mt-4 sm:-mx-8 sm:-mt-8 mb-6 overflow-hidden">
             <img
-              src={project.image}
-              alt={project.title}
+              src={activeProject.image}
+              alt={activeProject.title}
               className="w-full h-full object-cover opacity-80"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0D0A26] via-[#0D0A26]/50 to-transparent" />
             <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-6 sm:right-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-2 pr-12 sm:pr-0">
               <div>
                 <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-black/70 border border-white/15 text-white">
-                  {project.categoryLabel}
+                  {activeProject.categoryLabel}
                 </span>
                 <h3 className="text-lg sm:text-2xl font-extrabold text-white mt-1 sm:mt-2 leading-tight">
-                  {project.title}
+                  {activeProject.title}
                 </h3>
               </div>
               <div className="bg-[#2200EE] text-white px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl shadow-lg border border-[#5533FF] shrink-0">
-                <div className="text-sm sm:text-lg font-bold">{project.metric}</div>
-                <div className="text-[8px] sm:text-[9px] uppercase font-semibold text-indigo-200">{project.metricLabel}</div>
+                <div className="text-sm sm:text-lg font-bold">{activeProject.metric}</div>
+                <div className="text-[8px] sm:text-[9px] uppercase font-semibold text-indigo-200">{activeProject.metricLabel}</div>
               </div>
             </div>
           </div>
@@ -64,7 +68,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                   {t('The Client Challenge:', 'Kunden-Herausforderung:')}
                 </div>
                 <p className="text-xs text-gray-300 leading-relaxed">
-                  {project.fullDetails.challenge}
+                  {activeProject.fullDetails.challenge}
                 </p>
               </div>
 
@@ -73,7 +77,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                   {t('Growio Execution:', 'Growio Umsetzung:')}
                 </div>
                 <p className="text-xs text-gray-300 leading-relaxed">
-                  {project.fullDetails.solution}
+                  {activeProject.fullDetails.solution}
                 </p>
               </div>
             </div>
@@ -84,7 +88,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 {t('Verified Business Outcomes:', 'Verifizierte Ergebnisse:')}
               </div>
               <ul className="space-y-2">
-                {project.fullDetails.results.map((res, idx) => (
+                {activeProject.fullDetails.results.map((res, idx) => (
                   <li key={idx} className="flex items-center space-x-2 text-xs text-white">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>{res}</span>
@@ -99,7 +103,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 {t('Technologies & Tools Used:', 'Verwendete Technologien:')}
               </div>
               <div className="flex flex-wrap gap-2">
-                {project.fullDetails.techStack.map((tech, idx) => (
+                {activeProject.fullDetails.techStack.map((tech, idx) => (
                   <span
                     key={idx}
                     className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-200 font-medium"

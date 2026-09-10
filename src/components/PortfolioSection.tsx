@@ -22,111 +22,277 @@ export interface PortfolioItem {
   };
 }
 
-export const portfolioData: PortfolioItem[] = [
+export interface RawPortfolioItem {
+  id: string;
+  title: { en: string; de: string };
+  client: string;
+  category: 'web' | 'marketing' | 'invitations' | 'branding';
+  categoryLabel: { en: string; de: string };
+  metric: string;
+  metricLabel: { en: string; de: string };
+  image: string;
+  summary: { en: string; de: string };
+  fullDetails: {
+    challenge: { en: string; de: string };
+    solution: { en: string; de: string };
+    results: { en: string[]; de: string[] };
+    techStack: string[];
+  };
+}
+
+export const rawPortfolioData: RawPortfolioItem[] = [
   {
     id: 'lumina-saas',
-    title: 'Lumina Cloud AI — Next-Gen Platform Launch',
+    title: {
+      en: 'Lumina Cloud AI — Next-Gen Platform Launch',
+      de: 'Lumina Cloud AI — Next-Gen Plattform-Launch',
+    },
     client: 'Lumina Technologies Inc.',
     category: 'web',
-    categoryLabel: 'Website Design & Dev',
+    categoryLabel: {
+      en: 'Website Design & Dev',
+      de: 'Webdesign & Entwicklung',
+    },
     metric: '+340%',
-    metricLabel: 'Qualified Lead Conversions',
+    metricLabel: {
+      en: 'Qualified Lead Conversions',
+      de: 'Qualifizierte Lead-Konvertierungen',
+    },
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=70',
-    summary: 'A futuristic 3D interactive product site featuring WebGL animations and instant demo booking.',
+    summary: {
+      en: 'A futuristic 3D interactive product site featuring WebGL animations and instant demo booking.',
+      de: 'Eine futuristische interaktive 3D-Produkt-Website mit WebGL-Animationen und Sofort-Demo-Buchung.',
+    },
     fullDetails: {
-      challenge: 'Lumina was struggling with a slow legacy website that failed to convey their complex AI capabilities.',
-      solution: 'We engineered a high-velocity React & Framer Motion web app with custom 3D model viewers and clear funnel CTAs.',
-      results: [
-        '340% increase in trial signups within 30 days',
-        'Average page load time reduced from 4.2s to 0.4s',
-        'Featured on Awwwards & SiteOfTheDay',
-      ],
+      challenge: {
+        en: 'Lumina was struggling with a slow legacy website that failed to convey their complex AI capabilities.',
+        de: 'Lumina kämpfte mit einer langsamen Legacy-Website, die ihre komplexen KI-Funktionen nicht angemessen vermitteln konnte.',
+      },
+      solution: {
+        en: 'We engineered a high-velocity React & Framer Motion web app with custom 3D model viewers and clear funnel CTAs.',
+        de: 'Wir haben eine schnelle React & Framer Motion Web-App mit 3D-Modell-Viewern und klaren Funnel-CTAs entwickelt.',
+      },
+      results: {
+        en: [
+          '340% increase in trial signups within 30 days',
+          'Average page load time reduced from 4.2s to 0.4s',
+          'Featured on Awwwards & SiteOfTheDay',
+        ],
+        de: [
+          '340% Steigerung der Testversion-Anmeldungen innerhalb von 30 Tagen',
+          'Durchschnittliche Ladezeit von 4,2s auf 0,4s reduziert',
+          'Ausgezeichnet auf Awwwards & SiteOfTheDay',
+        ],
+      },
       techStack: ['React', 'Three.js', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
     },
   },
   {
     id: 'vance-wedding',
-    title: 'Vance & Sterling Royal Wedding Digital Card',
+    title: {
+      en: 'Vance & Sterling Royal Wedding Digital Card',
+      de: 'Vance & Sterling Digitale Einladungskarte',
+    },
     client: 'Private Luxury Event',
     category: 'invitations',
-    categoryLabel: 'Digital Event Invitations',
+    categoryLabel: {
+      en: 'Digital Event Invitations',
+      de: 'Digitale Event-Einladungen',
+    },
     metric: '98.6%',
-    metricLabel: 'Instant Online RSVP Rate',
+    metricLabel: {
+      en: 'Instant Online RSVP Rate',
+      de: 'Sofortige Online-Zusage-Quote',
+    },
     image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=70',
-    summary: 'Bespoke royal wedding digital invitation web app with live RSVP, orchestral music, and venue GPS map.',
+    summary: {
+      en: 'Bespoke royal wedding digital invitation web app with live RSVP, orchestral music, and venue GPS map.',
+      de: 'Exklusive digitale Einladung mit Live-RSVP, Orchestermusik und GPS-Kartennavigation.',
+    },
     fullDetails: {
-      challenge: 'The couple wanted an eco-friendly luxury alternative to paper invites that could manage 400 VIP guests effortlessly.',
-      solution: 'Growio designed an interactive 3D web card with custom background music, dietary selection, and auto calendar sync.',
-      results: [
-        '98.6% RSVP response rate within 48 hours',
-        'Zero lost paper RSVPs, full automated guest list export',
-        'Over 12,000 photo gallery views by guests post-event',
-      ],
+      challenge: {
+        en: 'The couple wanted an eco-friendly luxury alternative to paper invites that could manage 400 VIP guests effortlessly.',
+        de: 'Das Paar wünschte sich eine umweltfreundliche Luxus-Alternative zu Papiereinladungen für 400 VIP-Gäste.',
+      },
+      solution: {
+        en: 'Growio designed an interactive 3D web card with custom background music, dietary selection, and auto calendar sync.',
+        de: 'Growio entwickelte eine interaktive 3D-Webkarte mit Musik, Menüauswahl und automatischer Kalendersynchronisation.',
+      },
+      results: {
+        en: [
+          '98.6% RSVP response rate within 48 hours',
+          'Zero lost paper RSVPs, full automated guest list export',
+          'Over 12,000 photo gallery views by guests post-event',
+        ],
+        de: [
+          '98,6% Rückmeldungsquote innerhalb von 48 Stunden',
+          'Keine verlorenen Rückmeldungen, automatischer Gästelisten-Export',
+          'Über 12.000 Fotogalerie-Aufrufe nach dem Event',
+        ],
+      },
       techStack: ['React', 'Web Audio API', 'Google Maps API', 'CSS 3D', 'Supabase'],
     },
   },
   {
     id: 'hyper-fitness',
-    title: 'HyperFit Performance Ad Scale Campaign',
+    title: {
+      en: 'HyperFit Performance Ad Scale Campaign',
+      de: 'HyperFit Performance Ad Skalierungs-Kampagne',
+    },
     client: 'HyperFit Apparel & Tech',
     category: 'marketing',
-    categoryLabel: 'Digital Marketing & SEO',
+    categoryLabel: {
+      en: 'Digital Marketing & SEO',
+      de: 'Digitales Marketing & SEO',
+    },
     metric: '€4.2M',
-    metricLabel: 'Ad Revenue Driven (7.8x ROAS)',
+    metricLabel: {
+      en: 'Ad Revenue Driven (7.8x ROAS)',
+      de: 'Umsatz durch Werbeanzeigen (7,8x ROAS)',
+    },
     image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=70',
-    summary: 'Omnichannel Meta & TikTok paid acquisition engine paired with influencer growth loops.',
+    summary: {
+      en: 'Omnichannel Meta & TikTok paid acquisition engine paired with influencer growth loops.',
+      de: 'Omnichannel Meta & TikTok Performance-Kampagnen kombiniert mit Influencer-Wachstumsschleifen.',
+    },
     fullDetails: {
-      challenge: 'HyperFit faced stagnating return on ad spend (ROAS) and needed a fresh viral campaign framework.',
-      solution: 'Deployed high-velocity video ad creative testing and hyper-targeted custom audience funnels.',
-      results: [
-        '7.8x average return on ad spend across Meta & TikTok',
-        '€4.2M gross revenue generated in Q4',
-        'Organic brand search volume increased by 210%',
-      ],
+      challenge: {
+        en: 'HyperFit faced stagnating return on ad spend (ROAS) and needed a fresh viral campaign framework.',
+        de: 'HyperFit hatte mit stagnierendem ROAS zu kämpfen und benötigte ein frisches, virales Kampagnen-Framework.',
+      },
+      solution: {
+        en: 'Deployed high-velocity video ad creative testing and hyper-targeted custom audience funnels.',
+        de: 'Einsatz von schnellen Video-Ad Creatives und hochpräzise zielgerichteten Custom-Audience Funnels.',
+      },
+      results: {
+        en: [
+          '7.8x average return on ad spend across Meta & TikTok',
+          '€4.2M gross revenue generated in Q4',
+          'Organic brand search volume increased by 210%',
+        ],
+        de: [
+          '7,8x durchschnittlicher ROAS auf Meta & TikTok',
+          '€4,2 Mio. Bruttoumsatz im 4. Quartal generiert',
+          'Organisches Marken-Suchvolumen um 210% gestiegen',
+        ],
+      },
       techStack: ['Meta Ads Manager', 'TikTok Ads API', 'Klaviyo', 'Shopify Plus', 'Google Analytics 4'],
     },
   },
   {
     id: 'cyber-summit',
-    title: 'Growio Cyber Summit VIP Web Experience',
+    title: {
+      en: 'Growio Cyber Summit VIP Web Experience',
+      de: 'Growio Cyber Summit VIP Web-Erlebnis',
+    },
     client: 'Global Tech Network',
     category: 'invitations',
-    categoryLabel: 'Digital Event Invitations',
+    categoryLabel: {
+      en: 'Digital Event Invitations',
+      de: 'Digitale Event-Einladungen',
+    },
     metric: '2,500+',
-    metricLabel: 'Executive VIP Attendees',
+    metricLabel: {
+      en: 'Executive VIP Attendees',
+      de: 'Führungskräfte & VIP-Teilnehmer',
+    },
     image: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=600&q=70',
-    summary: 'High-tech conference digital pass web app with live speaker schedule, QR code entry, and networking chat.',
+    summary: {
+      en: 'High-tech conference digital pass web app with live speaker schedule, QR code entry, and networking chat.',
+      de: 'High-Tech Konferenz-Pass Web-App mit Live-Speaker-Zeitplan, QR-Code-Einlass und Networking-Chat.',
+    },
     fullDetails: {
-      challenge: 'Organizers needed a seamless mobile-first VIP invitation and badge portal for international tech executives.',
-      solution: 'Created a dark-mode cyber web card with dynamic countdown, schedule bookmarking, and instant wallet pass export.',
-      results: [
-        '100% digital check-in rate at entrance',
-        'Over 2,500 VIP attendees onboarded cleanly',
-      ],
+      challenge: {
+        en: 'Organizers needed a seamless mobile-first VIP invitation and badge portal for international tech executives.',
+        de: 'Die Veranstalter benötigten ein nahtloses Mobile-First VIP-Einladungsportal für internationale Tech-Manager.',
+      },
+      solution: {
+        en: 'Created a dark-mode cyber web card with dynamic countdown, schedule bookmarking, and instant wallet pass export.',
+        de: 'Erstellung einer Dark-Mode Cyber Web-Karte mit Live-Countdown, Zeitplan-Speicherung und Wallet-Pass-Export.',
+      },
+      results: {
+        en: [
+          '100% digital check-in rate at entrance',
+          'Over 2,500 VIP attendees onboarded cleanly',
+        ],
+        de: [
+          '100% digitale Check-in-Quote am Eingang',
+          'Über 2.500 VIP-Teilnehmer reibungslos betreut',
+        ],
+      },
       techStack: ['React', 'QR Code Engine', 'Framer Motion', 'Vercel'],
     },
   },
   {
     id: 'solaris-brand',
-    title: 'Solaris Energy Rebrand & Web Platform',
+    title: {
+      en: 'Solaris Energy Rebrand & Web Platform',
+      de: 'Solaris Energy Rebranding & Web-Plattform',
+    },
     client: 'Solaris Renewable Inc.',
     category: 'branding',
-    categoryLabel: 'Branding & Web Dev',
+    categoryLabel: {
+      en: 'Branding & Web Dev',
+      de: 'Branding & Web-Entwicklung',
+    },
     metric: '12.4K',
-    metricLabel: 'Monthly Inbound B2B Leads',
+    metricLabel: {
+      en: 'Monthly Inbound B2B Leads',
+      de: 'Monatliche Inbound B2B Leads',
+    },
     image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
-    summary: 'Full corporate rebrand, typography design system, and multi-region web platform build.',
+    summary: {
+      en: 'Full corporate rebrand, typography design system, and multi-region web platform build.',
+      de: 'Vollständiges Marken-Rebranding, Typografie-Designsystem und internationale Web-Plattform.',
+    },
     fullDetails: {
-      challenge: 'Solaris needed to position themselves as a modern clean-energy market leader.',
-      solution: 'We refreshed their entire visual identity with bold neon accents and launched a multi-language marketing platform.',
-      results: [
-        '12,400 monthly inbound B2B lead submissions',
-        'Ranked #1 for core green energy keywords nationwide',
-      ],
+      challenge: {
+        en: 'Solaris needed to position themselves as a modern clean-energy market leader.',
+        de: 'Solaris musste sich als moderner Marktführer im Bereich sauberer Energien positionieren.',
+      },
+      solution: {
+        en: 'We refreshed their entire visual identity with bold neon accents and launched a multi-language marketing platform.',
+        de: 'Wir haben die visuelle Identität komplett erneuert und eine mehrsprachige Marketing-Plattform gelauncht.',
+      },
+      results: {
+        en: [
+          '12,400 monthly inbound B2B lead submissions',
+          'Ranked #1 for core green energy keywords nationwide',
+        ],
+        de: [
+          '12.400 monatliche Inbound-B2B-Lead-Anfragen',
+          'Platz 1 für Kern-Suchbegriffe im Bereich Erneuerbare Energien bundesweit',
+        ],
+      },
       techStack: ['Figma', 'React', 'Contentful CMS', 'Tailwind CSS'],
     },
   },
 ];
+
+export const getTranslatedPortfolioItem = (
+  item: RawPortfolioItem,
+  t: (en: string, de: string) => string
+): PortfolioItem => ({
+  id: item.id,
+  title: t(item.title.en, item.title.de),
+  client: item.client,
+  category: item.category,
+  categoryLabel: t(item.categoryLabel.en, item.categoryLabel.de),
+  metric: item.metric,
+  metricLabel: t(item.metricLabel.en, item.metricLabel.de),
+  image: item.image,
+  summary: t(item.summary.en, item.summary.de),
+  fullDetails: {
+    challenge: t(item.fullDetails.challenge.en, item.fullDetails.challenge.de),
+    solution: t(item.fullDetails.solution.en, item.fullDetails.solution.de),
+    results: t('en', 'de') === 'de' ? item.fullDetails.results.de : item.fullDetails.results.en,
+    techStack: item.fullDetails.techStack,
+  },
+});
+
+export const portfolioData: PortfolioItem[] = rawPortfolioData.map((item) =>
+  getTranslatedPortfolioItem(item, (en) => en)
+);
 
 interface PortfolioSectionProps {
   onSelectProject: (project: PortfolioItem) => void;
@@ -136,9 +302,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
   const { t } = useLanguage();
   const [filter, setFilter] = useState<'all' | 'web' | 'marketing' | 'invitations' | 'branding'>('all');
 
+  const translatedPortfolioData = rawPortfolioData.map((item) => getTranslatedPortfolioItem(item, t));
+
   const filteredProjects = filter === 'all'
-    ? portfolioData
-    : portfolioData.filter((p) => p.category === filter);
+    ? translatedPortfolioData
+    : translatedPortfolioData.filter((p) => p.category === filter);
 
   return (
     <section id="portfolio" className="relative py-24 bg-[#070514] overflow-hidden">
