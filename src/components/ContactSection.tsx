@@ -285,7 +285,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
         <div className="pt-12 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}
           <div className="flex items-center space-x-4">
-            <GrowioLogo size="sm" />
+            <GrowioLogo size="md" />
             <span className="text-xs text-gray-400 font-medium border-l border-white/10 pl-4">
               Full-Service Marketing Agency
             </span>

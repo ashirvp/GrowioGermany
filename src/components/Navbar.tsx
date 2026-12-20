@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
           <div className="flex items-center justify-between gap-2">
             {/* Brand Logo */}
             <a href="#" className="group flex items-center space-x-2 transition-transform duration-300 hover:scale-105 shrink-0">
-              <GrowioLogo size="sm" />
+              <GrowioLogo size="md" />
             </a>
 
             {/* Desktop Navigation Links */}
