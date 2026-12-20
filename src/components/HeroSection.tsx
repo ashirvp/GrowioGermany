@@ -76,9 +76,6 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
         <div className="text-center max-w-4xl mx-auto">
           {/* Animated Headline */}
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1]"
           >
             {t('We Power High-Octane Growth Through', 'Wir Treiben Ihr Wachstum Voran Durch')}{' '}
@@ -100,9 +97,6 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
 
           {/* Subheadline */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
             className="mt-3 sm:mt-6 text-xs xs:text-sm sm:text-xl text-gray-300 font-normal leading-snug sm:leading-relaxed max-w-2xl mx-auto px-2 sm:px-0"
           >
             {t(
